@@ -6,6 +6,7 @@ type ResumeHighlight = {
   label?: string;
   url?: string;
   body: LocalizedText;
+  reference?: { label: LocalizedText; url: string };
 };
 
 type ResumeGroup = {
@@ -141,8 +142,15 @@ export const resume: Resume = {
               label: 'Prisma Dart / Dart ORM',
               url: 'https://github.com/medz/dart-orm',
               body: {
-                en: 'Created generated, type-safe database queries for Dart and Flutter. Flutter’s official show used Prisma Dart to demonstrate PostgreSQL access. Released the Dart ORM 6.0 preview with direct SQLite and PostgreSQL access, transactions, and migrations.',
-                zh: '创建面向 Dart 和 Flutter 的生成式、类型安全查询接口。Flutter 官方节目曾用 Prisma Dart 演示 PostgreSQL 接入。后续发布 Dart ORM 6.0 预览，支持直接访问 SQLite 和 PostgreSQL，提供事务和数据库迁移。',
+                en: 'Created generated, type-safe database queries for Dart and Flutter. Released the Dart ORM 6.0 preview with direct SQLite and PostgreSQL access, transactions, and migrations.',
+                zh: '创建面向 Dart 和 Flutter 的生成式、类型安全查询接口。后续发布 Dart ORM 6.0 预览，支持直接访问 SQLite 和 PostgreSQL，提供事务和数据库迁移。',
+              },
+              reference: {
+                label: {
+                  en: 'Official Flutter demo of Prisma Dart with PostgreSQL',
+                  zh: 'Flutter 官方演示（Prisma Dart 接入 PostgreSQL）',
+                },
+                url: 'https://www.youtube.com/watch?v=5Avx81nel_s',
               },
             },
             {

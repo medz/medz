@@ -65,6 +65,9 @@ const { locale } = Astro.props;
                       <><strong>{item.url ? <a href={item.url}>{item.label}</a> : item.label}</strong>{' '}</>
                     )}
                     {item.body[locale]}
+                    {item.reference && (
+                      <>{' '}<a class="resume-reference" href={item.reference.url}>{item.reference.label[locale]}</a></>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -266,6 +269,10 @@ const { locale } = Astro.props;
     margin-inline-end: 0.3em;
     color: var(--ink);
     font-weight: 600;
+  }
+  .resume-reference {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
 
   /* Projects and skills share one label/value layout */

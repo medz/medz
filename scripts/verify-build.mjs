@@ -110,6 +110,7 @@ for (const [path, earlyWork, earlyPeriod] of [
   const html = pages.get(path);
   assert(/<h1\b[^>]*>Seven Du<\/h1>/.test(html), `Wrong résumé display name: ${path}`);
   assert(html.includes('data-print-resume'), `Missing résumé print action: ${path}`);
+  assert(html.includes('href="https://www.youtube.com/watch?v=5Avx81nel_s"'), `Missing Flutter demo link: ${path}`);
   for (const milestone of ['PANONY / PANews', 'OTRouter', 'Odroe Inc.', earlyWork, earlyPeriod]) {
     assert(html.includes(milestone), `Missing ${milestone} from ${path}`);
   }

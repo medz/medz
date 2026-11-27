@@ -103,13 +103,13 @@ for (const path of ['/', '/zh/']) {
   assert(!html.includes('github.com/medz/public'), 'Homepage still depends on SponsorKit output.');
 }
 
-for (const [path, earlyWork] of [
-  ['/resume/', 'Independent Development'],
-  ['/zh/resume/', '独立开发与创业'],
+for (const [path, earlyWork, earlyPeriod] of [
+  ['/resume/', 'phpwind / Independent Development', 'Before 2015'],
+  ['/zh/resume/', 'phpwind 团队 / 独立开发与创业', '2015 年之前'],
 ]) {
   const html = pages.get(path);
   assert(html.includes('data-print-resume'), `Missing résumé print action: ${path}`);
-  for (const milestone of ['PANONY / PANews', 'OTRouter', 'Odroe Inc.', earlyWork, 'phpwind']) {
+  for (const milestone of ['PANONY / PANews', 'OTRouter', 'Odroe Inc.', earlyWork, earlyPeriod]) {
     assert(html.includes(milestone), `Missing ${milestone} from ${path}`);
   }
 }

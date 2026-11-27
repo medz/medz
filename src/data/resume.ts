@@ -194,33 +194,25 @@ export const resume: Resume = {
       ],
     },
     {
-      organization: { en: 'Independent Development', zh: '独立开发与创业' },
-      role: { en: 'Independent Developer · Shenzhen', zh: '独立开发者 · 深圳' },
-      period: { en: '2012 – 2015', zh: '2012 – 2015' },
+      organization: {
+        en: 'phpwind / Independent Development',
+        zh: 'phpwind 团队 / 独立开发与创业',
+      },
+      role: { en: 'Plugin and Template Developer', zh: '插件与模板开发' },
+      period: { en: 'Before 2015', zh: '2015 年之前' },
       groups: [
         {
           highlights: [
             {
               body: {
-                en: 'Published open-source phpwind plugins and built custom plugins and forums for entrepreneurs and small businesses.',
-                zh: '开源 phpwind 插件，为创业者和小型企业提供插件定制及论坛二次开发。',
+                en: 'Built community plugins and templates before joining the phpwind team. Published open-source plugins and delivered custom plugin and forum development for entrepreneurs and small businesses.',
+                zh: '从 phpwind 社区的插件与模板开发起步，后来加入团队。期间发布开源插件，也为创业者和小型企业提供插件定制与论坛二次开发。',
               },
             },
-          ],
-        },
-      ],
-    },
-    {
-      organization: { en: 'phpwind', zh: 'phpwind 团队' },
-      role: { en: 'Plugin and Template Developer', zh: '插件与模板开发' },
-      period: { en: 'Before 2012', zh: '2012 以前' },
-      groups: [
-        {
-          highlights: [
             {
               body: {
-                en: 'Joined the phpwind team after building community plugins and templates. Continued developing phpwind after the team became part of Alibaba.',
-                zh: '从社区插件和模板开发者加入 phpwind 团队，团队并入阿里体系后继续参与开发。',
+                en: 'Continued developing phpwind after the team became part of Alibaba. Resigned from Alibaba before joining Zhiyi Chuangxiang.',
+                zh: '团队并入阿里巴巴后继续参与 phpwind 开发。从阿里巴巴辞职后加入智艺创想。',
               },
             },
           ],

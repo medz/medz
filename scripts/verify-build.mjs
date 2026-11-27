@@ -108,6 +108,7 @@ for (const [path, earlyWork, earlyPeriod] of [
   ['/zh/resume/', 'phpwind 团队 / 独立开发与创业', '2015 年之前'],
 ]) {
   const html = pages.get(path);
+  assert(/<h1\b[^>]*>Seven Du<\/h1>/.test(html), `Wrong résumé display name: ${path}`);
   assert(html.includes('data-print-resume'), `Missing résumé print action: ${path}`);
   for (const milestone of ['PANONY / PANews', 'OTRouter', 'Odroe Inc.', earlyWork, earlyPeriod]) {
     assert(html.includes(milestone), `Missing ${milestone} from ${path}`);

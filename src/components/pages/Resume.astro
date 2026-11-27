@@ -28,6 +28,7 @@ const name = text(locale, '杜世伟', site.name);
       <p>{text(locale, '全栈软件工程师', 'Full-stack Software Engineer')}</p>
     </div>
     <ul class="resume-links" role="list">
+      <li>{text(locale, '中国 · 成都', 'Chengdu, China')}</li>
       <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
       <li><a href={site.github}>github.com/medz</a></li>
       <li><a href={site.url}>medz.dev</a></li>
@@ -41,6 +42,11 @@ const name = text(locale, '杜世伟', site.name);
       decoding="async"
     />
   </header>
+
+  <section class="resume-section" aria-labelledby="profile">
+    <h2 id="profile">{text(locale, '个人简介', 'Profile')}</h2>
+    <p class="resume-section-body resume-summary">{resume.summary[locale]}</p>
+  </section>
 
   <section class="resume-section" aria-labelledby="experience">
     <h2 id="experience">{text(locale, '工作经历', 'Experience')}</h2>
@@ -200,6 +206,10 @@ const name = text(locale, '杜世伟', site.name);
   .resume-section-body {
     min-width: 0;
     margin: 0;
+  }
+
+  .resume-summary {
+    font-size: 14.5px;
   }
 
   /* Experience */
@@ -435,6 +445,9 @@ const name = text(locale, '杜世伟', site.name);
     .resume-group ul,
     .resume-pairs {
       font-size: inherit;
+    }
+    .resume-summary {
+      font-size: 9.8pt;
     }
     .resume-group li + li,
     .resume-pairs > div + div {

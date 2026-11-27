@@ -31,14 +31,14 @@ type Resume = {
 
 export const resume: Resume = {
   summary: {
-    en: 'Seven Du, full-stack software engineer. Experience building media platforms, publishing workflows, model gateways, and open-source developer tools.',
-    zh: '杜世伟（Seven Du），全栈软件工程师。曾建设媒体平台、内容发布流程、模型网关与开源开发工具。',
+    en: 'Full-stack engineer with over a decade of experience, from PHP community software to engineering leadership. Recent work spans multilingual media platforms, large data migrations, and AI model gateways, alongside open-source tooling for the Dart ecosystem.',
+    zh: '十余年全栈开发经验，从 PHP 社区产品做到技术总监。近年专注多语言内容平台、大规模数据迁移与 AI 模型网关，同时维护多个 Dart 生态开源项目。',
   },
   experience: [
     {
       organization: { en: 'PANONY / PANews', zh: 'PANONY / PANews' },
       role: { en: 'Software Engineer · Remote', zh: '软件工程师 · 远程' },
-      period: { en: '2025–Present', zh: '2025 年至今' },
+      period: { en: '2025 – Present', zh: '2025 – 至今' },
       url: 'https://www.panewslab.com',
       note: {
         en: 'Contributed to PAData charts, site localization, and project administration on the original platform in 2024. Joined full-time in 2025.',
@@ -50,8 +50,8 @@ export const resume: Resume = {
           highlights: [
             {
               body: {
-                en: 'Built the new Nuxt site and Nitro backend from their first commits, delivering articles, news briefs, columns, a creator portal, and AI search while maintaining the original site, Go APIs, and editorial console.',
-                zh: '从初始化开始搭建新版 Nuxt 官网与 Nitro 服务端，交付文章、快讯、专栏、创作者中心和 AI 搜索。新版建设期间继续维护旧官网、Go API 与编辑后台。',
+                en: 'Built the new Nuxt site and Nitro backend from scratch, powering articles, news briefs, columns, a creator portal, and AI search, while keeping the original site, Go APIs, and editorial console running in parallel.',
+                zh: '从零搭建新版 Nuxt 官网与 Nitro 服务端，承载文章、快讯、专栏、创作者中心和 AI 搜索；建设期间并行维护旧官网、Go API 与编辑后台。',
               },
             },
             {
@@ -68,14 +68,14 @@ export const resume: Resume = {
             },
             {
               body: {
-                en: 'Rebuilt article keyword search, filtering, and pagination, with index synchronization that can resume after interruptions.',
-                zh: '重建站内文章搜索的关键词检索、筛选和分页，使索引同步中断后可以恢复。',
+                en: 'Rebuilt article keyword search, filtering, and pagination on a resumable index-sync pipeline.',
+                zh: '重建站内文章搜索的关键词检索、筛选和分页，索引同步支持断点续传。',
               },
             },
             {
               body: {
-                en: 'Contributed to native Swift API and SwiftUI migration on iOS and standardized client-version metadata for Android API requests.',
-                zh: '与移动端同事推进 iOS 原生 Swift API 迁移和 SwiftUI 改造，为 Android 统一 API 请求的客户端版本标识。',
+                en: 'Supported the iOS move to native Swift APIs and SwiftUI, and standardized client-version metadata on Android API requests.',
+                zh: '参与 iOS 原生 Swift API 迁移与 SwiftUI 改造，统一 Android API 请求的客户端版本标识。',
               },
             },
           ],
@@ -86,15 +86,8 @@ export const resume: Resume = {
             {
               label: 'PANews Automation',
               body: {
-                en: 'Built an automated publishing pipeline for market data, exchange announcements, overnight news, and U.S. equities, from drafts through CMS delivery, publication receipts, and failure recovery.',
-                zh: '创建自动出稿系统，将行情、交易所公告、隔夜要闻和美股资讯接入稿件生产，贯通 CMS 投递、发布回执与失败恢复。',
-              },
-            },
-            {
-              label: 'Newsflash',
-              body: {
-                en: 'Reworked deduplication to verify source evidence and compare candidate drafts in batches.',
-                zh: '重构查重流程，引入来源证据核验和候选稿件批量比对。',
+                en: 'Built an automated publishing pipeline for market data, exchange announcements, overnight news, and U.S. equities, covering drafting, CMS delivery, publication receipts, and failure recovery. Reworked newsflash deduplication with source-evidence checks and batched draft comparison.',
+                zh: '创建自动出稿系统，将行情、交易所公告、隔夜要闻和美股资讯接入稿件生产，贯通 CMS 投递、发布回执与失败恢复；重构快讯查重，引入来源证据核验和候选稿件批量比对。',
               },
             },
             {
@@ -132,8 +125,8 @@ export const resume: Resume = {
     },
     {
       organization: { en: 'Odroe Inc.', zh: 'Odroe Inc.' },
-      role: { en: 'Founder and Open-Source Developer', zh: '创始人、开源开发者' },
-      period: { en: 'May 2019–Present', zh: '2019 年 5 月至今' },
+      role: { en: 'Founder & Open-Source Developer · Alongside full-time roles', zh: '创始人、开源开发者 · 与全职工作并行' },
+      period: { en: '2019 – Present', zh: '2019 – 至今' },
       url: 'https://github.com/odroe',
       groups: [
         {
@@ -178,7 +171,7 @@ export const resume: Resume = {
         zh: '成都智艺创想科技有限公司',
       },
       role: { en: 'Engineering Director', zh: '技术总监' },
-      period: { en: 'Jan 2015–Mid-2019', zh: '2015 年 1 月至 2019 年中' },
+      period: { en: '2015 – 2019', zh: '2015 – 2019' },
       groups: [
         {
           highlights: [
@@ -202,8 +195,8 @@ export const resume: Resume = {
     },
     {
       organization: { en: 'Independent Development', zh: '独立开发与创业' },
-      role: { en: 'Shenzhen', zh: '深圳' },
-      period: { en: '2012–Jan 2015', zh: '2012 年至 2015 年 1 月' },
+      role: { en: 'Independent Developer · Shenzhen', zh: '独立开发者 · 深圳' },
+      period: { en: '2012 – 2015', zh: '2012 – 2015' },
       groups: [
         {
           highlights: [
@@ -220,7 +213,7 @@ export const resume: Resume = {
     {
       organization: { en: 'phpwind', zh: 'phpwind 团队' },
       role: { en: 'Plugin and Template Developer', zh: '插件与模板开发' },
-      period: { en: 'Early career', zh: '早期经历' },
+      period: { en: 'Before 2012', zh: '2012 以前' },
       groups: [
         {
           highlights: [
@@ -266,5 +259,6 @@ export const resume: Resume = {
     { label: { en: 'Web & mobile', zh: 'Web 与移动端' }, value: 'Vue / Nuxt · React · Flutter · SwiftUI' },
     { label: { en: 'Backend & Ops', zh: '后端与部署' }, value: 'Node.js · Bun · Nitro · Laravel · Cloudflare Workers · Docker · GitHub Actions' },
     { label: { en: 'Data & search', zh: '数据与搜索' }, value: 'PostgreSQL · MySQL · SQLite · Elasticsearch' },
+    { label: { en: 'AI engineering', zh: 'AI 工程' }, value: 'LLM gateways · OpenAI / Anthropic APIs · Streaming · Agent workflows' },
   ],
 };

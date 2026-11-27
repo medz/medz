@@ -2,94 +2,458 @@
 import { ArrowUpRight, Printer } from '@lucide/astro';
 import { resume } from '../../data/resume';
 import { site, text, type Locale } from '../../data/site';
+
 interface Props {
   locale: Locale;
 }
+
 const { locale } = Astro.props;
+const name = text(locale, '杜世伟', site.name);
 ---
 
 <main id="main" class="resume">
-  <div class="resume-topline">
-    <span class="mono">{text(locale, '个人简历', 'RÉSUMÉ')}</span>
+  <div class="resume-controls">
     <button class="text-link" type="button" data-print-resume>
       <Printer aria-hidden="true" />
       {text(locale, '打印 / 保存 PDF', 'Print / Save PDF')}
     </button>
   </div>
-  <div class="resume-layout">
-    <header class="resume-heading">
-      <img
-        class="resume-portrait"
-        src="https://avatars.githubusercontent.com/u/5564821?s=256&v=4"
-        alt="Seven Du"
-        width="112"
-        height="112"
-        decoding="async"
-      />
-      <div class="resume-identity">
-        <h1>Seven Du<span>.</span></h1>
-        <p>{text(locale, '全栈工程师 · 开源创业者', 'Full-stack Engineer · Open-source Founder')}</p>
-        <p class="resume-location">{text(locale, '中国 · 成都', 'Chengdu, China')}</p>
-      </div>
-      <div class="resume-links">
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-        <a href={site.url}>medz.dev</a>
-        <a href={site.github}>github.com/medz</a>
-      </div>
-    </header>
-    <div class="resume-body">
-      <section class="resume-section">
-        <h2>{text(locale, '个人简介', 'Profile')}</h2>
-        <div class="resume-section-content">
-          <p class="resume-intro">{resume.summary[locale]}</p>
-        </div>
-      </section>
-      <section class="resume-section">
-        <h2>{text(locale, '工作经历', 'Experience')}</h2>
-        <div class="resume-section-content">
-          {resume.experience.map((job) => (
-            <article class="resume-entry">
-              <div class="resume-entry-heading">
-                <h3>{job.url ? <a href={job.url}>{job.organization}</a> : job.organization}</h3>
-                <span class="resume-period mono">{job.start} - {job.end ?? text(locale, '至今', 'Present')}</span>
-              </div>
-              <p class="resume-role">{job.role[locale]}</p>
-              <ul>{job.highlights[locale].map((item) => <li>{item}</li>)}</ul>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section class="resume-section">
-        <h2>{text(locale, '技术能力', 'Technical skills')}</h2>
-        <dl class="resume-section-content resume-skills">
-          {resume.skills.map((skill) => (
-            <div>
-              <dt>{skill.label[locale]}</dt>
-              <dd>{skill.value}</dd>
+
+  <header class="resume-heading">
+    <div class="resume-identity">
+      <h1>
+        {name}
+        {locale === 'zh' && <span lang="en">{site.name}</span>}
+      </h1>
+      <p>{text(locale, '全栈软件工程师', 'Full-stack Software Engineer')}</p>
+    </div>
+    <ul class="resume-links" role="list">
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={site.github}>github.com/medz</a></li>
+      <li><a href={site.url}>medz.dev</a></li>
+    </ul>
+    <img
+      class="resume-portrait"
+      src="https://avatars.githubusercontent.com/u/5564821?s=256&v=4"
+      alt=""
+      width="112"
+      height="112"
+      decoding="async"
+    />
+  </header>
+
+  <section class="resume-section" aria-labelledby="experience">
+    <h2 id="experience">{text(locale, '工作经历', 'Experience')}</h2>
+    <div class="resume-section-body">
+      {resume.experience.map((job) => (
+        <article class="resume-entry">
+          <header class="resume-entry-heading">
+            <h3>{job.url ? <a href={job.url}>{job.organization[locale]}</a> : job.organization[locale]}</h3>
+            <p class="resume-period">{job.period[locale]}</p>
+          </header>
+          <p class="resume-role">{job.role[locale]}</p>
+          {job.note && <p class="resume-note">{job.note[locale]}</p>}
+          {job.groups.map((group) => (
+            <div class="resume-group">
+              {group.title && <h4>{group.title[locale]}</h4>}
+              <ul>
+                {group.highlights.map((item) => (
+                  <li>
+                    {item.label && (
+                      <><strong>{item.url ? <a href={item.url}>{item.label}</a> : item.label}</strong>{' '}</>
+                    )}
+                    {item.body[locale]}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
-        </dl>
-      </section>
-      <section class="resume-section resume-projects">
-        <h2>{text(locale, '代表项目', 'Selected work')}</h2>
-        <div class="resume-section-content">
-          {resume.projects.map((project) => (
-            <article class="resume-entry">
-              <div class="resume-entry-heading">
-                <h3><a href={project.url}>{project.name}<ArrowUpRight aria-hidden="true" /></a></h3>
-              </div>
-              <p class="resume-role">{project.category[locale]}</p>
-              <p class="resume-description">{project.description[locale]}</p>
-              <ul>{project.highlights[locale].map((item) => <li>{item}</li>)}</ul>
-              <a class="resume-source" href={project.url}>{project.url.replace('https://', '')}</a>
-            </article>
-          ))}
-        </div>
-      </section>
+        </article>
+      ))}
     </div>
-  </div>
+  </section>
+
+  <section class="resume-section" aria-labelledby="open-source">
+    <h2 id="open-source">{text(locale, '开源项目', 'Open Source')}</h2>
+    <dl class="resume-section-body resume-pairs">
+      {resume.projects.map((project) => (
+        <div>
+          <dt>
+            <a href={project.url}>{project.name}<ArrowUpRight aria-hidden="true" /></a>
+          </dt>
+          <dd>{project.description[locale]}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="resume-section" aria-labelledby="skills">
+    <h2 id="skills">{text(locale, '技术技能', 'Skills')}</h2>
+    <dl class="resume-section-body resume-pairs">
+      {resume.skills.map((skill) => (
+        <div>
+          <dt>{skill.label[locale]}</dt>
+          <dd>{skill.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
 </main>
 
 <script>
   document.querySelector('[data-print-resume]')?.addEventListener('click', () => window.print());
 </script>
+
+<style>
+  .resume {
+    --rail: 132px;
+    --gutter: 28px;
+    --pair: 11em;
+    max-width: 920px;
+    margin-inline: auto;
+    padding: 32px var(--page-pad) 72px;
+    line-height: 1.65;
+  }
+  .resume:lang(zh-CN) {
+    --pair: 10em;
+  }
+  .resume-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 24px;
+  }
+
+  /* Header */
+  .resume-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: end;
+    gap: 16px 28px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .resume-heading h1 {
+    font-size: clamp(34px, 5.5cqi, 50px);
+    font-weight: 680;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+  .resume-heading h1 span {
+    margin-inline-start: 0.3em;
+    color: var(--display-muted);
+    font-size: 0.56em;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .resume-identity p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .resume-links {
+    margin: 0;
+    padding: 0 0 2px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.75;
+    text-align: right;
+    list-style: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .resume-portrait {
+    width: 76px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  .resume a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  /* Sections: a narrow label rail beside the content column */
+  .resume-section {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    gap: var(--gutter);
+    padding-block: 26px;
+  }
+  .resume-section + .resume-section {
+    border-top: 1px solid var(--line);
+  }
+  .resume-section h2 {
+    padding-top: 3px;
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+  .resume:lang(zh-CN) .resume-section h2 {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+  }
+  .resume-section-body {
+    min-width: 0;
+    margin: 0;
+  }
+
+  /* Experience */
+  .resume-entry + .resume-entry {
+    margin-top: 26px;
+  }
+  .resume-entry-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 16px;
+  }
+  .resume-entry-heading h3 {
+    font-size: 16.5px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+  .resume-period {
+    color: var(--muted);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .resume-role {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .resume-note {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+  }
+  .resume:lang(zh-CN) .resume-note {
+    font-style: normal;
+  }
+  .resume-group {
+    margin-top: 10px;
+  }
+  .resume-group h4 {
+    margin: 14px 0 3px;
+    font-size: 13.5px;
+    font-weight: 620;
+  }
+  .resume-group ul {
+    margin: 0;
+    padding-inline-start: 0.9em;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .resume-group li {
+    padding-inline-start: 0.5em;
+  }
+  .resume-group li::marker {
+    content: '–';
+    color: var(--subtle);
+  }
+  .resume-group li + li {
+    margin-top: 3px;
+  }
+  .resume-group li strong {
+    margin-inline-end: 0.3em;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Projects and skills share one label/value layout */
+  .resume-pairs {
+    font-size: 14px;
+  }
+  .resume-pairs > div {
+    display: grid;
+    grid-template-columns: var(--pair) minmax(0, 1fr);
+    gap: 16px;
+  }
+  .resume-pairs > div + div {
+    margin-top: 5px;
+  }
+  .resume-pairs dt {
+    font-weight: 600;
+  }
+  .resume-pairs dt a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+  .resume-pairs dt :global(svg) {
+    width: 11px;
+    height: 11px;
+    color: var(--subtle);
+  }
+  .resume-pairs dd {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  @media screen and (max-width: 720px) {
+    .resume-heading {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+    }
+    .resume-heading h1 span {
+      display: block;
+      margin: 6px 0 0;
+    }
+    .resume-links {
+      grid-row: 2;
+      text-align: left;
+    }
+    .resume-portrait {
+      grid-column: 2;
+      grid-row: 1;
+      width: 64px;
+      height: 64px;
+    }
+    .resume-section {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      padding-block: 22px;
+    }
+  }
+  @media screen and (max-width: 480px) {
+    .resume {
+      padding-block: 18px 40px;
+    }
+    .resume-pairs > div {
+      display: block;
+    }
+    .resume-pairs > div + div {
+      margin-top: 10px;
+    }
+  }
+
+  @media print {
+    @page resume {
+      @bottom-left {
+        content: 'Seven Du · hi@medz.dev';
+        color: #a1a1aa;
+        font: 7.5pt Inter, sans-serif;
+      }
+      @bottom-right {
+        content: counter(page) ' / ' counter(pages);
+        color: #a1a1aa;
+        font: 7.5pt Inter, sans-serif;
+      }
+    }
+    .resume {
+      --ink: #111113;
+      --muted: #4b4b55;
+      --subtle: #9d9da8;
+      --display-muted: #8a8a94;
+      --line: #dcdce2;
+      --rail: 24mm;
+      --gutter: 6mm;
+      --pair: 30mm;
+      page: resume;
+      max-width: none;
+      padding: 0;
+      color: var(--ink);
+      font-size: 9.4pt;
+      line-height: 1.5;
+    }
+    .resume:lang(zh-CN) {
+      --pair: 30mm;
+      font-size: 9.6pt;
+      line-height: 1.62;
+    }
+    .resume-controls,
+    .resume-pairs dt :global(svg) {
+      display: none;
+    }
+    .resume-heading {
+      gap: 3mm 7mm;
+      padding-bottom: 5mm;
+      border-bottom-width: 1.2pt;
+      break-inside: avoid;
+    }
+    .resume-heading h1 {
+      font-size: 25pt;
+    }
+    .resume-identity p {
+      margin-top: 2mm;
+      font-size: 11pt;
+    }
+    .resume-links {
+      font-size: 8.6pt;
+    }
+    .resume-portrait {
+      width: 19mm;
+      height: 19mm;
+    }
+    .resume-section {
+      padding-block: 4.5mm;
+    }
+    .resume-section + .resume-section {
+      border-top-width: 0.5pt;
+    }
+    .resume-section h2,
+    .resume:lang(zh-CN) .resume-section h2 {
+      padding-top: 0.6mm;
+      font-size: 7.8pt;
+    }
+    .resume:lang(zh-CN) .resume-section h2 {
+      font-size: 9pt;
+    }
+    .resume-entry + .resume-entry {
+      margin-top: 4.5mm;
+    }
+    .resume-entry-heading h3 {
+      font-size: 10.8pt;
+    }
+    .resume-period,
+    .resume-role,
+    .resume-note {
+      font-size: 8.7pt;
+    }
+    .resume-note {
+      margin-top: 0.8mm;
+    }
+    .resume-group {
+      margin-top: 1.6mm;
+    }
+    .resume-group h4 {
+      margin: 2.4mm 0 0.6mm;
+      font-size: 9.4pt;
+    }
+    .resume:lang(zh-CN) .resume-group h4 {
+      font-size: 9.6pt;
+    }
+    .resume-group ul,
+    .resume-pairs {
+      font-size: inherit;
+    }
+    .resume-group li + li,
+    .resume-pairs > div + div {
+      margin-top: 0.7mm;
+    }
+    .resume-entry-heading,
+    .resume-role,
+    .resume-note,
+    .resume-group h4 {
+      break-after: avoid;
+    }
+    .resume-group li,
+    .resume-pairs > div {
+      break-inside: avoid;
+    }
+    .resume p,
+    .resume li {
+      orphans: 2;
+      widows: 2;
+    }
+  }
+</style>

@@ -103,6 +103,17 @@ for (const path of ['/', '/zh/']) {
   assert(!html.includes('github.com/medz/public'), 'Homepage still depends on SponsorKit output.');
 }
 
+for (const [path, earlyWork] of [
+  ['/resume/', 'Independent Development'],
+  ['/zh/resume/', '独立开发与创业'],
+]) {
+  const html = pages.get(path);
+  assert(html.includes('data-print-resume'), `Missing résumé print action: ${path}`);
+  for (const milestone of ['PANONY / PANews', 'OTRouter', 'Odroe Inc.', earlyWork, 'phpwind']) {
+    assert(html.includes(milestone), `Missing ${milestone} from ${path}`);
+  }
+}
+
 const sitemap = await readFile(resolve(root, 'sitemap.xml'), 'utf8');
 const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
 assert.equal(
